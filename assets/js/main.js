@@ -47,59 +47,64 @@ var BeautifulJekyllJS = {
   },
 
   initImgs : function() {
-    // If the page was large images to randomly select from, choose an image
+    // Pages with several large images: start on a random one, then go through them in order.
+    // The arrow buttons step forward and backward and wrap around at both ends.
     if ($("#header-big-imgs").length > 0) {
       BeautifulJekyllJS.bigImgEl = $("#header-big-imgs");
-      BeautifulJekyllJS.numImgs = BeautifulJekyllJS.bigImgEl.attr("data-num-img");
+      BeautifulJekyllJS.numImgs = parseInt(BeautifulJekyllJS.bigImgEl.attr("data-num-img"), 10);
+      var n = BeautifulJekyllJS.numImgs;
+      var header = $(".intro-header.big-img");
+      var cur = Math.floor(Math.random() * n) + 1;
+      var timer = null;
+      var fading = null;
 
-      // 2fc73a3a967e97599c9763d05e564189
-      // set an initial image
-      var imgInfo = BeautifulJekyllJS.getImgInfo();
-      var src = imgInfo.src;
-      var desc = imgInfo.desc;
-      BeautifulJekyllJS.setImg(src, desc);
+      var first = BeautifulJekyllJS.getImgInfo(cur);
+      BeautifulJekyllJS.setImg(first.src, first.desc);
+      if (n < 2) { return; }
 
-      // For better UX, prefetch the next image so that it will already be loaded when we want to show it
-      var getNextImg = function() {
-        var imgInfo = BeautifulJekyllJS.getImgInfo();
-        var src = imgInfo.src;
-        var desc = imgInfo.desc;
+      var wrap = function(i) { return ((i - 1 + n) % n) + 1; };
+      var prefetch = function(i) { new Image().src = BeautifulJekyllJS.getImgInfo(wrap(i)).src; };
 
-        var prefetchImg = new Image();
-        prefetchImg.src = src;
-        // if I want to do something once the image is ready: `prefetchImg.onload = function(){}`
-
-        setTimeout(function(){
-          var img = $("<div></div>").addClass("big-img-transition").css("background-image", 'url(' + src + ')');
-          $(".intro-header.big-img").prepend(img);
-          setTimeout(function(){ img.css("opacity", "1"); }, 50);
-
-          // after the animation of fading in the new image is done, prefetch the next one
-          //img.one("transitioned webkitTransitionEnd oTransitionEnd MSTransitionEnd", function(){
-          setTimeout(function() {
-            BeautifulJekyllJS.setImg(src, desc);
-            img.remove();
-            getNextImg();
-          }, 1000);
-          //});
-        }, 6000);
+      var schedule = function() {
+        clearTimeout(timer);
+        timer = setTimeout(function() { show(cur + 1); }, 6000);
       };
 
-      // If there are multiple images, cycle through them
-      if (BeautifulJekyllJS.numImgs > 1) {
-        getNextImg();
-      }
+      var show = function(i) {
+        cur = wrap(i);
+        var info = BeautifulJekyllJS.getImgInfo(cur);
+        if (fading) { fading.remove(); }
+        var img = $("<div></div>").addClass("big-img-transition").css("background-image", 'url(' + info.src + ')');
+        fading = img;
+        header.prepend(img);
+        setTimeout(function() { img.css("opacity", "1"); }, 50);
+        setTimeout(function() {
+          if (fading !== img) { return; }
+          BeautifulJekyllJS.setImg(info.src, info.desc);
+          img.remove();
+          fading = null;
+        }, 1050);
+        prefetch(cur + 1);
+        prefetch(cur - 1);
+        schedule();
+      };
+
+      var prev = $('<button type="button" class="big-img-nav big-img-prev" aria-label="Previous picture">&#10094;</button>');
+      var next = $('<button type="button" class="big-img-nav big-img-next" aria-label="Next picture">&#10095;</button>');
+      prev.on("click", function() { show(cur - 1); });
+      next.on("click", function() { show(cur + 1); });
+      header.append(prev, next);
+
+      prefetch(cur + 1);
+      prefetch(cur - 1);
+      schedule();
     }
   },
 
-  getImgInfo : function() {
-    var randNum = Math.floor((Math.random() * BeautifulJekyllJS.numImgs) + 1);
-    var src = BeautifulJekyllJS.bigImgEl.attr("data-img-src-" + randNum);
-    var desc = BeautifulJekyllJS.bigImgEl.attr("data-img-desc-" + randNum);
-
+  getImgInfo : function(i) {
     return {
-      src : src,
-      desc : desc
+      src : BeautifulJekyllJS.bigImgEl.attr("data-img-src-" + i),
+      desc : BeautifulJekyllJS.bigImgEl.attr("data-img-desc-" + i)
     }
   },
 
