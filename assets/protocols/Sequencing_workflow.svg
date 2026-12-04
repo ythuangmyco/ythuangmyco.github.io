@@ -431,5 +431,5 @@
 <rect x='14' y='2955' width='50' height='1490' rx='10' fill='#2E7D32'/>
 <text x='33' y='3700' font-family='Inter, sans-serif' font-size='22' text-anchor='middle' dominant-baseline='middle' fill='white' font-weight='bold' transform='rotate(-90 33 3700)'>Stage 4a</text>
 <text x='53' y='3700' font-family='Inter, sans-serif' font-size='14' text-anchor='middle' dominant-baseline='middle' fill='white'  transform='rotate(-90 53 3700)'>Nanopore experiment · Nanopore#</text>
-<text x='1990' y='4825' font-family='Inter, sans-serif' font-size='16' text-anchor='end' dominant-baseline='middle' fill='#777'  >Huang MEGA Lab (NCKU)  ·  chart built 2026-11-06 from doc/protocols/registry.csv  ·  live version with clickable links: ythuangmyco.github.io/protocol</text>
+<text x='1990' y='4825' font-family='Inter, sans-serif' font-size='16' text-anchor='end' dominant-baseline='middle' fill='#777'  >Huang MEGA Lab (NCKU)  ·  chart built 2026-12-04 from doc/protocols/registry.csv  ·  live version with clickable links: ythuangmyco.github.io/protocol</text>
 </svg>
