@@ -11,7 +11,7 @@ full-width: true
 <img src="/assets/protocols/Sequencing_workflow.png" alt="From specimen to sequence: Huang MEGA Lab Nanopore workflow" style="width:100%">
 </object>
 </div>
-<p style="text-align:center;color:#666"><a href="/assets/protocols/Sequencing_workflow.pdf" target="_blank">print version (PDF)</a> · <a href="/assets/protocols/Sequencing_workflow_poster_A0.pdf" target="_blank">A0 poster (PDF)</a> · <a href="/assets/protocols/Sequencing_workflow_poster_A0.png" target="_blank">A0 poster preview (PNG)</a> · updated 2026-12-08</p>
+<p style="text-align:center;color:#666"><a href="/assets/protocols/Sequencing_workflow.pdf" target="_blank">print version (PDF)</a> · <a href="/assets/protocols/Sequencing_workflow_poster_A0.pdf" target="_blank">A0 poster (PDF)</a> · <a href="/assets/protocols/Sequencing_workflow_poster_A0.png" target="_blank">A0 poster preview (PNG)</a> · updated 2026-12-11</p>
 
 <div markdown="1" style="max-width:60rem;margin:0 auto">
 ## Culture media
@@ -26,7 +26,8 @@ full-width: true
 3. [Soil DNA extraction — manual (SuperSoil, legacy)](https://lims.huangmegalab.com/protocols/Soil_DNA_extraction_SuperSoil.pdf){:target="_blank"} (LIMS login required)<br>
 4. [2-step PCR w. barcoded-head primer pairs (environmental and mixed templates)](https://lims.huangmegalab.com/protocols/Two_step_PCR_barcoded_head_primers.pdf){:target="_blank"} (LIMS login required)<br>
 5. [One-pot PCR w. barcoded-head primers (strains: single- or multi-locus)](https://lims.huangmegalab.com/protocols/One_pot_PCR_barcoded_head_primers.pdf){:target="_blank"} (LIMS login required)<br>
-6. [Purification (size selection, 1X ratio)](https://lims.huangmegalab.com/protocols/Size_selection_purification_1X.pdf){:target="_blank"} (LIMS login required)<br>
+6. [Automated size selection: bead purification of each PCR product (Zixpress 32)](https://lims.huangmegalab.com/protocols/Automated_size_selection_Zixpress32.pdf){:target="_blank"} (LIMS login required)<br>
+7. [Purification (size selection, 1X ratio): manual, pooled sample (legacy)](https://lims.huangmegalab.com/protocols/Size_selection_purification_1X.pdf){:target="_blank"} (LIMS login required)<br>
 
 ## Nanopore procedures
 1. [Library construction (R10 PCR barcode, Routes A and B) (KAPA EvoPrep + SQK-LSK114)](https://lims.huangmegalab.com/protocols/KAPA_EvoPrep_LSK114_PCR-barcoded_0.5X.pdf){:target="_blank"} (LIMS login required)<br>
