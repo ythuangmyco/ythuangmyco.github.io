@@ -217,7 +217,7 @@
 <polyline points='1541,2072 1531,2080' fill='none' stroke='#37474F' stroke-width='4'/>
 <rect x='1567' y='2072' width='16' height='16' fill='#1565C0' stroke='#0D47A1' stroke-width='1.5'/>
 <polygon points='1585,2071 1585,2089 1603,2080' fill='#E53935' stroke='#333' stroke-width='1.5'/>
-<text x='1350' y='2116' font-family='Inter, sans-serif' font-size='17' text-anchor='middle' dominant-baseline='middle' fill='#555'  >25 µL: KAPA HiFi 2X + both primer sets + 1.5 µL template</text>
+<text x='1350' y='2116' font-family='Inter, sans-serif' font-size='17' text-anchor='middle' dominant-baseline='middle' fill='#555'  >50 µL: KAPA HiFi or PowerPol 2X + both primer sets + 3 µL template</text>
 <line x1='1350' y1='2135' x2='1350' y2='2265' stroke='#444' stroke-width='3'  marker-end='url(#arr)'/>
 <text x='1368' y='2200' font-family='Inter, sans-serif' font-size='24' text-anchor='start' dominant-baseline='middle' fill='#000' font-weight='bold' >One-pot PCR</text>
 <rect x='1053' y='2300' width='180' height='160' rx='4' fill='#FFF8E1' stroke='#F9A825' stroke-width='2.4' />
